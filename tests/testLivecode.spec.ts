@@ -65,6 +65,15 @@ test('Verify get cart details successfully', async ({ request }) => {
     });
 
     await test.step('8 - Verify Total Discount Amount', async () => {
-        
+        const totalDiscountAmount = Number(
+            (responseBody.total - responseBody.discountedTotal).toFixed(2)
+        );
+        const lineDiscountTotal = responseBody.products.reduce(
+            (sum: number, product: any) => sum + (product.total - product.discountedTotal),
+            0
+        );
+
+        expect(totalDiscountAmount).toBeGreaterThan(0);
+        expect(totalDiscountAmount).toBeCloseTo(lineDiscountTotal, 2);
     });
 });
