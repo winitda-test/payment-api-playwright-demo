@@ -39,3 +39,9 @@ jobs:
           path: playwright-report/
           if-no-files-found: ignore
           retention-days: 7
+      - name: Add report note to summary
+        if: always()
+        shell: bash
+        run: |
+          echo "## Playwright API Test Results" >> "$GITHUB_STEP_SUMMARY"
+          echo "Full HTML report is available in the playwright-report artifact." >> "$GITHUB_STEP_SUMMARY"
