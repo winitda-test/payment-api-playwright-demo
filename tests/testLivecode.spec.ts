@@ -10,7 +10,7 @@ test('Verify get cart details successfully', async ({ request }) => {
     const response = await request.get(`${baseURL}/carts/1`)
     // console.log(response)
     const responseBody = await response.json();
-    console.log(responseBody)
+    // console.log(responseBody)
     await test.step('1 - Verify HTTP Status Code', async () => {
         expect(response.status()).toBe(200);
     });
@@ -44,7 +44,7 @@ test('Verify get cart details successfully', async ({ request }) => {
         for (const body of responseBody.products) {
             expect(body.discountPercentage).toBeGreaterThanOrEqual(0);
             expect(body.discountPercentage).toBeLessThanOrEqual(100);
-            console.log(`ID ${body.id}: Discount percentage is ${body.discountPercentage}`)
+            // console.log(`ID ${body.id}: Discount percentage is ${body.discountPercentage}`)
         }
     });
 
@@ -53,7 +53,7 @@ test('Verify get cart details successfully', async ({ request }) => {
             const sumProd =
                 body.total - ((body.total * body.discountPercentage) / 100)
             expect(Number(sumProd.toFixed(2))).toEqual(body.discountedTotal);
-            console.log(`ID ${body.id}: Total Product when discount : ${body.discountedTotal}`)
+            // console.log(`ID ${body.id}: Total Product when discount : ${body.discountedTotal}`)
         }
     });
 

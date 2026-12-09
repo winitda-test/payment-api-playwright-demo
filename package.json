@@ -4,7 +4,8 @@
   "description": "",
   "main": "index.js",
   "scripts": {
-    "test": "playwright test tests/testLivecode.spec.ts --project=chromium --ui"
+    "runTestGui": "playwright test tests --project=chromium --ui",
+    "runTest": "playwright test tests --project=chromium"
   },
   "keywords": [],
   "author": "",

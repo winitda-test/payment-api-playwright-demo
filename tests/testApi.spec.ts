@@ -16,7 +16,7 @@ test('Verify create payment successfully', async ({ request }) => {
         data: payload,
     });
     const responseBody = await response.json();
-    console.log(responseBody);
+    // console.log(responseBody);
     await test.step('1 - Verify response status and body', async () => {
         expect(response.status()).toBe(201);
     });
@@ -45,8 +45,8 @@ test('Verify create payment successfully', async ({ request }) => {
     });
 
     await test.step('5 - Verify response body : Total Products', async () => {
-        console.log('Total Products:', responseBody.totalProducts);
-        console.log('Payload Products Length:', payload.products.length);
+        // console.log('Total Products:', responseBody.totalProducts);
+        // console.log('Payload Products Length:', payload.products.length);
         expect(responseBody.totalProducts).toEqual(payload.products.length);
     });
 
@@ -54,8 +54,8 @@ test('Verify create payment successfully', async ({ request }) => {
         const totalQuantity = responseBody.products.reduce((a: number, data: any) => {
             return a + data.quantity;
         }, 0);
-        console.log('Total Quantity:', totalQuantity);
-        console.log('Response Total Quantity:', responseBody.totalQuantity);
+        // console.log('Total Quantity:', totalQuantity);
+        // console.log('Response Total Quantity:', responseBody.totalQuantity);
         expect(totalQuantity).toEqual(responseBody.totalQuantity);
     });
 
@@ -74,8 +74,8 @@ test('Verify create payment successfully', async ({ request }) => {
         const cartTotal = responseBody.products.reduce((a: number, data: any) => {
             return a + (data.quantity * data.price);
         }, 0);
-        console.log('Cart Total:', cartTotal);
-        console.log('Response Total:', responseBody.total);
+        // console.log('Cart Total:', cartTotal);
+        // console.log('Response Total:', responseBody.total);
         expect(Number(cartTotal.toFixed(2))).toEqual(responseBody.total);
     })
 

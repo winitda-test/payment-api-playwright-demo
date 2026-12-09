@@ -29,7 +29,7 @@ jobs:
         run: npm ci
 
       - name: Run Playwright API tests
-        run: npx playwright test --reporter=list,html
+        run: npx playwright test tests --reporter=list,html
 
       - name: Upload Playwright HTML report
         if: ${{ always() }}
